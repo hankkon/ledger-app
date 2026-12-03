@@ -229,6 +229,91 @@ details summary::after{content:" ›"}
 .ans.dim{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.iconbtn.rec{animation:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== v4 visual polish ===== */
+:root{--s1:#101013;--card-b:rgba(255,255,255,.07);--violet:#a98bff;--grad:linear-gradient(135deg,#6f8cff 0%,#a98bff 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(60% 34% at 12% 0%,rgba(111,140,255,.20),transparent 70%),
+  radial-gradient(50% 28% at 100% 18%,rgba(169,139,255,.13),transparent 70%),
+  radial-gradient(60% 30% at 50% 100%,rgba(79,211,154,.06),transparent 70%)}
+.app{position:relative;z-index:0;padding-block:14px calc(var(--nav-h) + 56px + env(safe-area-inset-bottom,0px))}
+.view{gap:16px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.022));border:1px solid var(--card-b);border-radius:26px;padding:20px;box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 18px 40px -24px rgba(0,0,0,.9)}
+.h{margin-bottom:14px}
+.h b{font-size:17px;letter-spacing:.01em}
+.topbar{padding:6px 4px 4px}
+.topbar .t{font-size:28px;font-weight:700;letter-spacing:.02em}
+.sync{background:rgba(255,255,255,.05);border:1px solid var(--card-b);border-radius:999px;padding:5px 10px;color:var(--muted)}
+.sync.on i{box-shadow:0 0 8px var(--good)}
+
+.hero{display:block;padding:22px 20px 18px;background:
+  radial-gradient(90% 70% at 50% -10%,rgba(111,140,255,.28),transparent 70%),
+  linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
+.gauge{position:relative;max-width:300px;margin:0 auto}
+.gauge svg{display:block;width:100%;height:auto;overflow:visible}
+.gauge .trk{stroke:rgba(255,255,255,.08)}
+#ringArc{transition:stroke-dasharray .7s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 10px rgba(111,140,255,.55))}
+.gc{position:absolute;left:0;right:0;bottom:2px;text-align:center}
+.gc .lbl{font-size:13px}
+.today-left{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1.1;background:linear-gradient(180deg,#fff 30%,#b9c6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.today-left.over{background:none;color:var(--over)}
+.gc .sm{font-size:12px;color:var(--muted);margin-top:2px}
+.hero-row{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;border-top:1px solid var(--card-b);padding-top:14px}
+.hero-row>div{text-align:center;min-width:0}
+.hero-row>div+div{border-left:1px solid var(--card-b)}
+.hero-row b{display:block;font-size:16px;font-weight:700;margin-top:2px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:18px;align-items:end}
+.wd{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--dim)}
+.wd .col{width:100%;max-width:26px;height:56px;border-radius:9px;background:rgba(255,255,255,.05);display:flex;align-items:flex-end;overflow:hidden}
+.wd .col i{display:block;width:100%;border-radius:9px;background:var(--grad);min-height:0;transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.wd.over .col i{background:linear-gradient(180deg,#ff8a7a,#ff6b6b)}
+.wd.today{color:var(--ink);font-weight:700}
+.wd.today .col{outline:1.5px solid rgba(255,255,255,.35);outline-offset:2px}
+.wk-cap{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:16px}
+
+.stat{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.022));border:1px solid var(--card-b);border-radius:20px;padding:14px}
+.stat .v{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.insight{background:rgba(255,255,255,.035);border:1px solid var(--card-b);border-radius:18px}
+.insight .dot{box-shadow:0 0 10px currentColor}
+.ai{background:radial-gradient(80% 90% at 100% 0%,rgba(169,139,255,.18),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.022))}
+.ai textarea,.inp{background:rgba(255,255,255,.06);border:1px solid var(--card-b)}
+.btn{background:var(--grad);color:#0b0f26;border-radius:16px;box-shadow:0 10px 24px -12px rgba(111,140,255,.8)}
+.btn.sec{background:rgba(255,255,255,.07);color:var(--ink);box-shadow:none;border:1px solid var(--card-b)}
+.btn:active,.qbtn:active,.chip:active,.keys button:active,.iconbtn:active{transform:scale(.97)}
+.iconbtn{background:rgba(255,255,255,.07);border:1px solid var(--card-b)}
+.qbtn{background:rgba(255,255,255,.05);border:1px solid var(--card-b);border-radius:18px;padding:12px 14px;min-width:108px}
+.chip{background:rgba(255,255,255,.06);border:1px solid var(--card-b)}
+.chip[aria-pressed="true"]{border-color:transparent}
+.ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cat .ic,.entry .ic,.prow .ic{width:38px;height:38px;border-radius:13px}
+.cat{grid-template-columns:38px 1fr auto}
+.entry{grid-template-columns:38px 1fr auto auto}
+.prow{grid-template-columns:38px 1fr auto auto}
+.cats{gap:18px}
+.bar{height:7px;border-radius:4px;background:rgba(255,255,255,.07)}
+.bar i{border-radius:4px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.cal .d{background:rgba(255,255,255,.045);border-radius:12px}
+.mnav button{background:rgba(255,255,255,.07)}
+.ans{background:rgba(255,255,255,.05);border:1px solid var(--card-b)}
+
+.nav{left:0;right:0;bottom:0;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none;padding:0 max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+.nav-in{pointer-events:auto;max-width:440px;grid-template-columns:1fr 1fr 76px 1fr 1fr;height:var(--nav-h);border-radius:26px;background:rgba(22,22,27,.78);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid rgba(255,255,255,.09);box-shadow:0 20px 40px -10px rgba(0,0,0,.9)}
+.nav button{position:relative;transition:color .2s}
+.nav button[aria-current="page"]::after{content:"";position:absolute;bottom:7px;width:4px;height:4px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.fab{right:auto;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom,0px));width:62px;height:62px;border-radius:22px;background:var(--grad);color:#0b0f26;box-shadow:0 12px 30px -6px rgba(111,140,255,.7),0 0 0 6px #000}
+.fab:active{transform:translateX(-50%) scale(.94)}
+.toast{bottom:calc(var(--nav-h) + 40px + env(safe-area-inset-bottom,0px))}
+.sheet-in{background:#141418;border:1px solid var(--card-b);border-bottom:0;box-shadow:0 -20px 60px rgba(0,0,0,.7)}
+.keys button{background:rgba(255,255,255,.07);border-radius:16px;height:54px}
+.keys button.op{background:rgba(255,255,255,.12)}
+.keys button.ok{background:var(--grad);color:#0b0f26}
+.catgrid button{background:rgba(255,255,255,.06)}
+.catgrid button[aria-pressed="true"]{background:rgba(255,255,255,.14)}
+.scrim{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+@keyframes rise{from{opacity:.0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.view>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.view>*:nth-child(2){animation-delay:.04s}.view>*:nth-child(3){animation-delay:.08s}.view>*:nth-child(4){animation-delay:.12s}.view>*:nth-child(n+5){animation-delay:.16s}
+@media (prefers-reduced-motion:reduce){.view>*{animation:none}#ringArc,.bar i,.wd .col i{transition:none}}
 </style>
 </head>
 <body>
@@ -242,21 +327,22 @@ details summary::after{content:" ›"}
   <!-- TODAY -->
   <section class="view" id="v-home">
     <div class="card hero">
-      <div class="ring">
-        <svg viewBox="0 0 120 120" aria-hidden="true">
-          <circle cx="60" cy="60" r="52" stroke="#26262d" stroke-width="12" fill="none"/>
-          <circle id="ringArc" cx="60" cy="60" r="52" stroke="#6f8cff" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+      <div class="gauge">
+        <svg viewBox="0 0 200 112" aria-hidden="true">
+          <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4fd39a"/><stop offset=".5" stop-color="#6f8cff"/><stop offset="1" stop-color="#a98bff"/></linearGradient></defs>
+          <path class="trk" d="M 14 104 A 86 86 0 0 1 186 104" fill="none" stroke-width="13" stroke-linecap="round"/>
+          <path id="ringArc" d="M 14 104 A 86 86 0 0 1 186 104" pathLength="100" fill="none" stroke="url(#gg)" stroke-width="13" stroke-linecap="round" stroke-dasharray="0 100"/>
         </svg>
-        <div class="c"><div class="pct num" id="ringPct">0%</div><div class="sm">今日已用</div></div>
+        <div class="gc"><div class="lbl">今天還能花</div><div class="today-left num" id="todayLeft">—</div><div class="sm">今日已用 <span class="num" id="ringPct">0%</span></div></div>
       </div>
-      <div class="hero-r">
-        <div class="lbl">今天還能花</div>
-        <div class="today-left num" id="todayLeft">—</div>
-        <div class="hero-sub">今日預算 <b class="num" id="todayBudget">—</b></div>
-        <div class="hero-sub">今天花了 <b class="num" id="todaySpent">—</b></div>
+      <div class="hero-row">
+        <div><div class="lbl">今日預算</div><b class="num" id="todayBudget">—</b></div>
+        <div><div class="lbl">今天花了</div><b class="num" id="todaySpent">—</b></div>
+        <div><div class="lbl">明天預估</div><b class="num" id="tmrBudget">—</b></div>
       </div>
+      <div class="wk-cap"><span>最近 7 天</span><span class="num" id="wkAvg"></span></div>
+      <div class="week" id="week" style="margin-top:10px"></div>
     </div>
-
 
     <div class="card ai">
       <div class="h"><b>一句話記帳</b><span>用講的或打字</span></div>
@@ -359,6 +445,7 @@ details summary::after{content:" ›"}
 <nav class="nav" aria-label="分頁"><div class="nav-in">
   <button data-v="home" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>今天</button>
   <button data-v="list"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg>明細</button>
+  <span aria-hidden="true"></span>
   <button data-v="stats"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>統計</button>
   <button data-v="wish"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9"/></svg>想買</button>
 </div></nav>
@@ -409,7 +496,8 @@ function sgn(n){return (n<0?"−":"")+n0(Math.abs(n))}
 function cat(id){return budget.cats.find(c=>c.id===id)||{id:"other",name:"其他",amt:0}}
 function color(id){return COLORS[id]||COLORS.other}
 function varTotal(){return budget.cats.reduce((s,c)=>s+(+c.amt||0),0)}
-function icon(id){const d=el("div","ic",cat(id).name.slice(0,1)); d.style.background=color(id)+"26"; d.style.color=color(id); return d}
+const ICON={food:'<path d="M7 3v7a2 2 0 0 0 4 0V3M9 10v11M17 3c-2 2-3 4-3 7h3v11"/>',trans:'<rect x="5" y="4" width="14" height="13" rx="3"/><path d="M5 11h14M8 21l1-4M16 21l-1-4M9 14h.01M15 14h.01"/>',util:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',home:'<path d="M6 8h12l1 12H5zM9 8V6a3 3 0 0 1 6 0v2"/>',fun:'<path d="M12 3l2.2 5.6L20 9.3l-4.4 3.9L17 19l-5-3-5 3 1.4-5.8L4 9.3l5.8-.7z"/>',other:'<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>'};
+function icon(id){const d=el("div","ic"); d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON[id]||ICON.other)+'</svg>'; d.style.background=color(id)+"22"; d.style.color=color(id); return d}
 
 // ---- storage ----
 function saveCache(){try{localStorage.setItem(CACHE_KEY,JSON.stringify({budget,expenses,fixedPaid,wishes}))}catch(e){}}
@@ -448,8 +536,17 @@ function renderHome(){
   $("todayBudget").textContent=fmt(todayBudget); $("todaySpent").textContent=fmt(todaySpent);
   const pct=todayBudget>0?todaySpent/todayBudget:(todaySpent>0?1:0);
   $("ringPct").textContent=Math.round(pct*100)+"%";
-  const arc=$("ringArc"); arc.setAttribute("stroke-dashoffset",String(326.7*(1-Math.min(1,pct))));
-  arc.setAttribute("stroke", pct>1?"#ff6b6b":pct>=.8?"#f5b54a":"#6f8cff");
+  const arc=$("ringArc"); arc.setAttribute("stroke-dasharray",(Math.min(1,pct)*100).toFixed(1)+" 100");
+  arc.setAttribute("stroke", pct>1?"#ff6b6b":pct>=.8?"#f5b54a":"url(#gg)");
+
+  // hero: tomorrow + last 7 days
+  $("tmrBudget").textContent = d<c.dim ? fmt(Math.max(0,(c.total-c.spent)/(c.dim-d))) : "—";
+  const wk=$("week"); wk.replaceChildren(); const days=[]; let wsum=0;
+  for(let i=6;i>=0;i--){ const dt=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i), mc=ym(dt)===ym(now)?c:monthCalc(ym(dt)); days.push({dt,sp:mc.perDay[dt.getDate()],al:mc.allow[dt.getDate()]}); }
+  const mx=Math.max(1,...days.map(x=>x.al))*1.5;
+  days.forEach((x,i)=>{ wsum+=x.sp; const w=el("div","wd"+(x.sp>x.al+0.5?" over":"")+(i===6?" today":"")); const col=el("div","col"), b=el("i"); b.style.height=Math.min(100,Math.round(x.sp/mx*100))+"%"; col.append(b); col.title=fmt(x.sp);
+    w.append(col, el("span",null,i===6?"今天":"日一二三四五六"[x.dt.getDay()])); wk.append(w); });
+  $("wkAvg").textContent="平均每天 "+fmt(wsum/7);
 
   const mLeft=c.total-c.spent;
   $("monthLeft").textContent=sgn(mLeft); $("monthLeft").className="v num"+(mLeft<0?" over":"");
